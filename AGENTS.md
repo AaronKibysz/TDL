@@ -1,83 +1,80 @@
 # AGENTS.md — TDL
 
-Guía operativa para agentes de programación que trabajen en este repositorio. Debe leerse antes de comenzar cualquier tarea y mantenerse actualizada después de cambios significativos.
+Punto de entrada operativo para agentes. Léelo al inicio de cada sesión. Los procedimientos detallados están en los documentos enlazados; no los dupliques.
 
-## Instrucciones de Git
+## 1. Inicio de sesión
 
-- No ejecutar `git add`, `git commit`, `git push`, `git pull` ni `git merge` durante las tareas ordinarias.
-- Las operaciones de Git se realizarán únicamente cuando el usuario lo autorice explícitamente, al final de una sesión de trabajo.
-- No modificar el historial de Git.
-- No descartar cambios del usuario.
-- No sobrescribir archivos existentes sin inspeccionarlos previamente.
+1. Lee este archivo y `MEMORY.md`.
+2. Identifica la tarea y su nivel de trabajo (`docs/workflow.md`, sección 1).
+3. Consulta `docs/agent-context/project-map.md`.
+4. Lee solo los artefactos de la tarea (`docs/agent-context/README.md`).
 
-## Proyecto
+**No realices una lectura global del repositorio.** Amplía el contexto solo cuando la tarea lo requiera técnicamente y justifícalo.
 
-Ver `README.md` para la descripción general, el alcance confirmado y el estado del proyecto.
+## 2. Reglas esenciales
 
-Stack aprobado: Flutter/Dart (cliente), Python/FastAPI (backend), PostgreSQL, SQLite mediante Drift en el cliente. Detalles completos en `docs/architecture.md` y `docs/decisions/`.
+- Trabaja solo dentro del alcance de la tarea.
+- No implementes ninguna funcionalidad sin spec aprobada, salvo cambios de nivel A (`docs/workflow.md`).
+- No cambies comportamiento, alcance, stack ni decisiones aprobadas sin autorización explícita.
+- Las aprobaciones deben ser explícitas. Nunca las infieras.
+- No inventes requisitos, cifras, límites ni datos presentados como reales.
+- No afirmes que una prueba pasó si no la ejecutaste.
+- No almacenes credenciales ni tokens en texto plano, ni los imprimas en logs.
+- No registres contenido privado de tareas en logs.
+- No añadas dependencias sin justificarlas.
+- No crees estructuras de código sin necesidad concreta.
+- Documentación en español. Código, identificadores y nombres de archivo en inglés.
 
-## Estructura del proyecto
+## 3. Workflow
 
-Estado actual: el repositorio contiene únicamente documentación inicial, la constitución, el sistema de especificaciones y el sistema de trabajo. No existe todavía código de aplicación.
+El flujo SDD está definido únicamente en `docs/workflow.md`: niveles A/B/C, fases, puntos de aprobación, estados y cierre.
 
-La estructura de código se documentará cuando se cree, tras la aprobación del plan técnico correspondiente. No describir directorios previstos como si ya existieran.
+Puntos de aprobación obligatorios del usuario:
 
-## Estilo
+1. Spec (paso a Approved).
+2. Plan técnico (paso a Plan Approved).
+3. Cualquier cambio de comportamiento, alcance o arquitectura durante la implementación.
+4. Cambio de nivel de trabajo.
+5. Cualquier operación Git.
 
-- Código e identificadores en inglés.
-- Documentación del proyecto y especificaciones en español.
-- Nombres descriptivos.
-- Tipado adecuado.
-- Manejo explícito de errores; no silenciar excepciones.
-- Separación de responsabilidades.
-- Pruebas automatizadas.
-- Dependencias justificadas.
-- Configuración externa al código cuando corresponda.
+Si una tarea de nivel A revela impacto de nivel B o C, detente, explícalo y propón elevar el nivel.
 
-## Reglas de trabajo
+## 4. Git — control del usuario
 
-- Leer `README.md`, `MEMORY.md` y `docs/constitution.md` antes de tareas relevantes.
-- Consultar la especificación aprobada y el plan técnico correspondiente antes de implementar.
-- No implementar funcionalidades sin especificación aprobada.
-- No modificar funcionalidades fuera del alcance aprobado.
-- No modificar decisiones arquitectónicas importantes sin explicar su impacto y obtener autorización.
-- No agregar dependencias innecesarias.
-- No inventar requisitos, cifras, límites ni datos de prueba presentados como reales.
-- No afirmar que una prueba se ejecutó si no se ejecutó.
-- No almacenar credenciales ni tokens en texto plano.
-- No registrar datos privados ni secretos en logs.
-- No realizar operaciones Git sin autorización.
-- Trabajar únicamente sobre el alcance de la tarea asignada.
+El repositorio y su historial pertenecen al usuario. Sin autorización explícita **no** ejecutes ninguna operación que modifique el repositorio, su historial o sus ramas:
 
-## Trabajo con especificaciones
+- `git add`, `git commit`, `git push`, `git pull`, `git fetch` con integración, `git merge`, `git rebase`.
+- `git reset`, `git revert`, `git stash` (modificaciones) y `git clean`.
+- `git checkout` o `git switch` que cambien de rama o descarten cambios.
+- Crear, renombrar o borrar ramas o etiquetas.
+- Cualquier operación sobre el remoto.
+- Crear commits, pull requests o editar archivos del repositorio en GitHub mediante su interfaz o API.
 
-- Utilizar `skills/spec-generator/SKILL.md` como guía para crear o revisar especificaciones.
-- Toda funcionalidad nueva pasa por: especificación, aprobación explícita, plan técnico, implementación, pruebas y revisión.
-- Las especificaciones se guardan en `docs/specs/NNN-nombre/spec.md` con un identificador numérico de tres dígitos.
-- La aprobación debe ser explícita, nunca inferida.
+Permitido: operaciones de solo lectura como `git status`, `git diff`, `git log` y `git show`.
 
-## Subagentes y coordinación
+Antes de cualquier operación que modifique el estado local, comprueba que no se pierdan cambios del usuario. Nunca descartes cambios ni sobrescribas archivos sin inspeccionarlos.
 
-OpenCode proporciona los subagentes `explore` y `general`. Las responsabilidades de planificación, implementación y pruebas se ejecutan mediante instrucciones especializadas y los subagentes disponibles, sin afirmar capacidades que el entorno no proporcione.
+Al final de la sesión, presenta los cambios y deja que el usuario decida cualquier operación Git.
 
-## Validación
+## 5. Contexto y memoria
 
-Los comandos reales de instalación, desarrollo, pruebas y compilación se documentarán cuando existan los proyectos ejecutables. No registrar comandos como verificados hasta haberlos ejecutado.
+- `docs/agent-context/` contiene el sistema de contexto modular y las plantillas de briefs.
+- `MEMORY.md` se actualiza solo en los casos definidos en `docs/workflow.md`, sección 7.
+- `tasks.md` (raíz) es seguimiento macro. El checklist técnico vive en el `tasks.md` de cada spec.
 
-## Al terminar cualquier tarea
+## 6. Al terminar una tarea
 
-1. Ejecutar las pruebas pertinentes.
-2. Revisar los archivos modificados y el diff.
-3. Comprobar el cumplimiento de la especificación y de la constitución.
-4. Actualizar `tasks.md` y `MEMORY.md` cuando corresponda.
-5. Actualizar `README.md` y `AGENTS.md` si cambió información que documentan.
-6. Informar de los cambios, las pruebas ejecutadas, sus resultados y los problemas pendientes.
-7. Revisar el estado de Git y presentar los cambios al usuario sin ejecutar operaciones Git que formalicen cambios.
+1. Ejecuta las pruebas pertinentes y registra cuáles pasaron, cuáles fallaron y cuáles no se pudieron ejecutar.
+2. Revisa los archivos modificados y el diff.
+3. Verifica el cumplimiento de la spec, el plan y la constitución.
+4. Actualiza el estado de la spec, `tasks.md` y `MEMORY.md` cuando corresponda.
+5. Actualiza `README.md` o `AGENTS.md` si cambió lo que documentan.
+6. Entrega el informe de cierre (`docs/workflow.md`, sección 8) y, si la tarea no termina, el brief de sesión.
 
-## Desarrollo eficiente con agentes
+## 7. Validación
 
-- Usar `grep` y `glob` antes de leer archivos completos.
-- Usar el subagente `explore` para búsquedas acotadas.
-- Mantener `MEMORY.md` breve y actualizado.
-- Usar referencias en lugar de duplicar contenido.
-- Dividir el trabajo en tareas pequeñas y verificables.
+Los comandos de instalación, ejecución, pruebas y build se documentan en `README.md` cuando existan los proyectos ejecutables. No registres un comando como verificado hasta haberlo ejecutado.
+
+## 8. Subagentes
+
+El entorno proporciona los subagentes `explore` y `general`. Antes de delegar, aplica las reglas de `docs/agent-context/README.md`.

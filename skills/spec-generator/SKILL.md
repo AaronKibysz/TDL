@@ -1,95 +1,57 @@
 # Spec Generator Skill — TDL
 
-Esta skill se activa cuando el usuario solicita crear, redactar, definir, aclarar o revisar una especificación funcional de TDL.
+Se activa cuando el usuario pide crear, definir, aclarar o revisar una especificación funcional de TDL.
 
-## Propósito
+El proceso global (niveles, fases, aprobaciones y estados) está en `docs/workflow.md`. Esta skill cubre la redacción y revisión de la spec (fases 1 a 3 de ese documento).
 
-Convertir ideas vagas en requisitos verificables y acordados antes de diseñar o implementar una solución.
+## Antes de empezar
 
-Las especificaciones describen el comportamiento esperado de la aplicación, sus condiciones y sus resultados observables, sin prescribir innecesariamente la implementación técnica.
+Leer solo: `docs/constitution.md`, `AGENTS.md`, `MEMORY.md`, `docs/specs/README.md` y las specs directamente relacionadas. No leer todas las specs ni los ADRs salvo que una dependencia lo requiera.
 
-## Proceso de creación
+## Crear una spec
 
-1. **Leer el contexto:** consultar `docs/constitution.md`, `AGENTS.md`, `MEMORY.md`, `docs/architecture.md`, las especificaciones relacionadas y las decisiones documentadas que correspondan.
-2. **Identificar decisiones sin resolver:** detectar dudas que puedan afectar el comportamiento, el alcance, la privacidad, la sincronización, los casos límite o los criterios de aceptación.
-3. **Entrevistar al usuario:** formular una pregunta por vez y esperar la respuesta antes de continuar. Limitar la entrevista a seis preguntas, salvo que el usuario solicite continuar.
-4. **Priorizar preguntas:** centrarse en decisiones funcionales relevantes. No preguntar por cuestiones ya resueltas ni por detalles que puedan resolverse con valores predeterminados seguros y compatibles con las decisiones aprobadas.
-5. **No proponer soluciones técnicas:** preguntar qué debe hacer el sistema y por qué, no qué clases, bibliotecas, tablas, endpoints o algoritmos utilizar.
-6. **Asignar identificador:** utilizar el siguiente número libre de tres dígitos (`001`, `002`, …). Revisar `docs/specs/` para evitar duplicados.
-7. **Redactar la especificación:** utilizar la plantilla `skills/spec-generator/spec-template.md`.
-8. **Marcar dudas abiertas:** utilizar el formato `[NECESITA ACLARACIÓN: pregunta concreta]` cuando una cuestión relevante siga sin resolverse.
-9. **Presentar y solicitar aprobación:** mostrar al usuario la especificación completa y esperar su aprobación explícita antes de considerarla aprobada.
-10. **No implementar:** no generar el plan técnico ni escribir código para la funcionalidad hasta recibir la aprobación explícita de la especificación.
+1. **Determinar el nivel** (A, B o C). Un cambio de nivel A no requiere spec.
+2. **Identificar decisiones sin resolver** que afecten al comportamiento, alcance, privacidad, sincronización, casos límite o criterios de aceptación.
+3. **Entrevistar al usuario:** una pregunta por vez, esperando cada respuesta. Máximo seis preguntas salvo que el usuario pida continuar. Preguntar por decisiones funcionales relevantes, no por detalles con valores predeterminados seguros y compatibles con lo aprobado.
+4. **No proponer soluciones técnicas durante la entrevista:** preguntar qué debe hacer el sistema y por qué.
+5. **Asignar identificador** de tres dígitos libre (`docs/specs/README.md`).
+6. **Redactar** `docs/specs/NNN-nombre/spec.md` con `skills/spec-generator/spec-template.md`. Estado: **Draft**.
+7. **Marcar dudas** con `[NECESITA ACLARACIÓN: ...]`.
+8. **Presentar** la spec completa, con estado **In Review**, y pedir revisión.
+9. **Esperar aprobación explícita.** Mientras tanto, no redactar el plan técnico ni implementar nada. Solo entonces cambiar a **Approved**.
 
-La aprobación de una especificación no implica autorización para realizar acciones externas, operaciones destructivas o cambios de alcance no acordados.
+## Revisar una spec
 
-## Revisión de especificaciones existentes
-
-Cuando el usuario solicite revisar una especificación, presentar los hallazgos en cuatro bloques:
+Sin modificarla. Presentar los hallazgos en cuatro bloques:
 
 1. Ambigüedades.
 2. Contradicciones entre requisitos.
 3. Casos límite no cubiertos.
-4. Conflictos con la constitución del proyecto.
+4. Conflictos con la constitución.
 
-No modificar la especificación ni proponer correcciones hasta que el usuario las solicite.
+Para cada hallazgo indicar: ubicación, texto original, problema, propuesta y justificación. Terminar con uno de estos veredictos: Aprobada, Aprobada con observaciones menores, Requiere correcciones o Bloqueada por decisiones pendientes (`docs/workflow.md`, sección 5).
 
-Si se detecta un conflicto con una decisión técnica documentada, distinguir entre un conflicto funcional y una cuestión de implementación. No convertir automáticamente una preferencia técnica en un requisito funcional.
+Distinguir conflicto funcional de cuestión de implementación. No convertir una preferencia técnica en requisito funcional.
+
+No modificar la spec ni proponer su reescritura completa salvo que el usuario lo pida. Las propuestas se presentan como alternativas concretas.
 
 ## Reglas de redacción
 
-- La especificación describe qué debe hacer el sistema y por qué, no cómo implementarlo.
-- No incluir clases, nombres de archivos, tablas, endpoints, esquemas de datos, algoritmos ni firmas de funciones.
-- Incluir siempre una sección «Fuera de alcance».
-- Cada requisito debe describir un comportamiento verificable.
-- Separar los comportamientos independientes en requisitos distintos.
-- Evitar adjetivos no medibles, como «rápido», «intuitivo» o «robusto», salvo que se definan mediante criterios verificables.
-- Utilizar notación EARS para los criterios de aceptación.
-- Numerar los requisitos funcionales como `RF-1`, `RF-2`, etc.
-- Numerar los requisitos no funcionales como `RNF-1`, `RNF-2`, etc.
-- Redactar en español.
-- No inventar decisiones, límites, cifras ni requisitos para completar la plantilla.
-- No confundir una propuesta, una duda abierta y un requisito aprobado.
-- No duplicar requisitos que ya estén definidos en especificaciones aplicables. Referenciarlos.
-- Mantener cada especificación acotada a una funcionalidad coherente. No agrupar funcionalidades independientes en un único documento.
-- Cuando una funcionalidad afecte a datos del usuario, indicar explícitamente su comportamiento sin conexión, su sincronización, su privacidad y sus permisos, o declarar que no aplica.
+- Describir qué debe hacer el sistema y por qué. No incluir clases, archivos, tablas, endpoints, esquemas ni algoritmos.
+- Incluir siempre la sección «Fuera de alcance».
+- Cada requisito debe ser verificable. Evitar adjetivos no medibles como «rápido», «intuitivo» o «robusto», salvo que se definan con criterios verificables.
+- Separar comportamientos independientes en requisitos distintos.
+- Numerar RF-n y RNF-n.
+- Usar EARS en los criterios de aceptación cuando aporte claridad (`Ubicuo`, `Evento`, `Estado`, `Opcional`, `Error`). No forzar los cinco patrones.
+- No inventar decisiones, límites, cifras ni requisitos.
+- Distinguir requisito aprobado, propuesta, recomendación y duda abierta.
+- Referenciar, no duplicar, requisitos de otras specs.
+- Para funcionalidades que afectan a datos del usuario, completar o declarar no aplicables las secciones de sin conexión, sincronización, privacidad y permisos.
+- Considerar, cuando correspondan: qué ve el usuario en cada estado (vacío, cargando, error, sin conexión, sincronizando), conflictos entre dispositivos, eliminaciones concurrentes, zonas horarias y permisos al perder el acceso.
 
-## Patrones EARS
+## Persistencia tras la aprobación
 
-| Patrón | Forma |
-|---|---|
-| Ubicuo | EL SISTEMA hará... |
-| Evento | CUANDO ocurra X, EL SISTEMA hará Y. |
-| Estado | MIENTRAS se cumpla X, EL SISTEMA hará Y. |
-| Opcional | DONDE exista X, EL SISTEMA hará Y. |
-| Error | SI se cumple X, ENTONCES EL SISTEMA hará Y. |
-
-No forzar los cinco patrones si alguno no corresponde a la funcionalidad.
-
-## Consideraciones orientativas para TDL
-
-Solo deben incorporarse a una especificación cuando sean relevantes para la funcionalidad concreta:
-
-- Qué ve y puede hacer el usuario en cada estado (vacío, cargando, error, sin conexión, sincronizando).
-- Qué ocurre sin conexión y cuándo se sincronizan los cambios.
-- Qué ocurre si el mismo elemento se modifica en dos dispositivos.
-- Qué ocurre si un elemento se elimina en un dispositivo y se modifica en otro.
-- Qué permisos tiene cada persona sobre un recurso compartido y qué ocurre al perder el acceso.
-- Qué información se conserva al revocar un dispositivo o salir de un recurso compartido.
-- Qué notificaciones se generan, a quién y con qué preferencias del usuario.
-- Cómo se representan fechas, horarios y zonas horarias.
-
-## Aprobación y persistencia
-
-Antes de recibir aprobación explícita:
-
-- Presentar la especificación completa al usuario.
-- No marcarla como aprobada.
-- No iniciar su implementación ni la de sus tareas derivadas.
-
-Tras la aprobación:
-
-- Guardar la especificación en `docs/specs/NNN-nombre/spec.md`.
-- Registrar su estado de aprobación.
-- Actualizar `docs/specs/README.md` y `MEMORY.md`.
-- Permitir que el plan técnico la utilice como fuente autorizada.
+- Registrar el estado **Approved** en la cabecera de `spec.md`.
+- Actualizar el índice de `docs/specs/README.md` y la tabla de `tasks.md` raíz.
+- Actualizar `MEMORY.md` solo si la spec cambia una decisión o un hito (`docs/workflow.md`, sección 7).
+- La spec aprobada es la fuente autorizada para el plan técnico.

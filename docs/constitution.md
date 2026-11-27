@@ -14,7 +14,7 @@ No aplicar patrones arquitectónicos por popularidad. La arquitectura debe resol
 
 ## 2. La especificación aprobada es el contrato
 
-Ningún comportamiento nuevo debe implementarse si no está contemplado en una especificación aprobada explícitamente por el usuario.
+Ningún comportamiento nuevo debe implementarse si no está contemplado en una especificación aprobada explícitamente por el usuario. Las excepciones y el proceso completo están en `docs/workflow.md`.
 
 Si falta una decisión que pueda cambiar el comportamiento esperado, el alcance, la privacidad o la arquitectura, detener el trabajo y consultar al usuario. No convertir suposiciones en requisitos.
 
@@ -142,8 +142,6 @@ No eliminar archivos, sobrescribir datos, ejecutar operaciones destructivas ni i
 
 Antes de finalizar, revisar los cambios y comprobar que no se hayan incorporado funcionalidades fuera de la especificación activa.
 
-## 15. Control de Git
+## 15. Control del usuario sobre el repositorio
 
-No ejecutar `git add`, `git commit`, `git push`, `git pull` ni `git merge` sin autorización explícita del usuario.
-
-No modificar el historial ni descartar cambios del usuario.
+El usuario decide cuándo se modifican el historial, las ramas o el remoto del repositorio. Las reglas operativas están en `AGENTS.md`, sección 4.

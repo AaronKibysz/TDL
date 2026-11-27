@@ -64,12 +64,15 @@ TDL/
 ├── docs/
 │   ├── constitution.md
 │   ├── architecture.md
+│   ├── workflow.md
+│   ├── agent-context/
 │   ├── decisions/
 │   └── specs/
 └── skills/
     └── spec-generator/
         ├── SKILL.md
-        └── spec-template.md
+        ├── spec-template.md
+        └── technical-plan-template.md
 ```
 
 Esta estructura describe solo lo existente. El código se añadirá cuando exista un plan técnico aprobado.
@@ -84,18 +87,20 @@ Pendiente. Se utilizarán Pytest para el backend y Flutter Test para el cliente.
 
 ## Documentación
 
+- `docs/workflow.md`: proceso de desarrollo, niveles de trabajo, estados y aprobaciones.
 - `docs/constitution.md`: principios del proyecto.
 - `docs/architecture.md`: arquitectura de alto nivel.
 - `docs/decisions/`: decisiones técnicas registradas.
-- `docs/specs/`: especificaciones funcionales.
-- `skills/spec-generator/`: procedimiento para redactar especificaciones.
+- `docs/specs/`: especificaciones funcionales y sus planes.
+- `docs/agent-context/`: contexto y plantillas para agentes.
+- `skills/spec-generator/`: procedimiento y plantillas de especificaciones y planes.
 - `AGENTS.md`: reglas operativas para agentes.
-- `MEMORY.md`: estado, decisiones y próximos pasos.
-- `tasks.md`: seguimiento de tareas.
+- `MEMORY.md`: memoria persistente del proyecto.
+- `tasks.md`: seguimiento macro del proyecto.
 
 ## Metodología
 
-Desarrollo guiado por especificaciones (Spec-Driven Development). Toda funcionalidad sigue el ciclo: especificación, revisión, aprobación explícita, plan técnico, implementación, pruebas y revisión final.
+Desarrollo guiado por especificaciones (Spec-Driven Development). El proceso completo está en `docs/workflow.md`.
 
 ## Privacidad y seguridad
 

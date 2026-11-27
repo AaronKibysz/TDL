@@ -2,47 +2,50 @@
 
 ## Estado
 
-Borrador / Pendiente de aprobación / Aprobada / En implementación / Verificada / Archivada.
+Draft / In Review / Approved / Plan in Review / Plan Approved / In Implementation / Blocked / Verified / Archived.
+
+Nivel de trabajo: B / C.
+Fecha de aprobación: [pendiente].
+
+Estados y transiciones: `docs/workflow.md`, sección 3.
 
 ## Contexto y objetivo
 
-Qué problema resuelve la funcionalidad, por qué es importante y qué resultado se espera obtener.
+Qué problema resuelve, por qué es importante y qué resultado se espera.
 
 ## Usuarios / actores
 
-Quién interactúa con la funcionalidad o se ve afectado por ella (propietario de la cuenta, persona invitada, sistema, etc.).
+Quién interactúa con la funcionalidad o se ve afectado por ella.
 
 ## Historias de usuario
 
 - H1: Como [rol], quiero [acción] para [beneficio].
 
-## Requisitos funcionales (criterios de aceptación en EARS)
+## Requisitos funcionales
 
-- RF-1: [Ubicuo] EL SISTEMA hará [descripción verificable].
-- RF-2: [Evento] CUANDO [evento], EL SISTEMA hará [descripción verificable].
-- RF-3: [Estado] MIENTRAS [condición], EL SISTEMA hará [descripción verificable].
-- RF-4: [Opcional] DONDE [condición], EL SISTEMA hará [descripción verificable].
-- RF-5: [Error] SI [condición], ENTONCES EL SISTEMA hará [descripción verificable].
+- RF-1: [Ubicuo] EL SISTEMA hará [comportamiento verificable].
+- RF-2: [Evento] CUANDO [evento], EL SISTEMA hará [comportamiento verificable].
+- RF-3: [Estado] MIENTRAS [condición], EL SISTEMA hará [comportamiento verificable].
+- RF-4: [Opcional] DONDE [condición], EL SISTEMA hará [comportamiento verificable].
+- RF-5: [Error] SI [condición], ENTONCES EL SISTEMA hará [comportamiento verificable].
 
-Los ejemplos anteriores son orientativos. Sustituirlos por requisitos específicos y utilizar solo los patrones que correspondan.
+Los ejemplos son orientativos. Sustituirlos por requisitos específicos y usar solo los patrones que correspondan.
 
 ## Requisitos no funcionales
 
-Incluir únicamente requisitos aplicables, medibles y justificados.
-
-No incorporar cifras, umbrales ni compromisos que el usuario no haya aprobado.
+Solo requisitos aplicables, medibles y aprobados por el usuario. No incorporar cifras ni umbrales no aprobados.
 
 ## Sin conexión y sincronización
 
-Completar esta sección cuando la funcionalidad cree, modifique o elimine datos del usuario. Si no aplica, indicarlo expresamente.
+Completar cuando la funcionalidad crea, modifica o elimina datos del usuario. Si no aplica, indicarlo.
 
 - Comportamiento sin conexión.
-- Cambios pendientes que se generan y cómo se confirman.
-- Comportamiento ante conflictos con otros dispositivos.
+- Cambios pendientes y cómo se confirman.
+- Comportamiento ante conflictos entre dispositivos.
 
 ## Privacidad, permisos y compartición
 
-Completar esta sección cuando la funcionalidad afecte a recursos compartidos, a dispositivos o a datos privados. Si no aplica, indicarlo expresamente.
+Completar cuando la funcionalidad afecta a datos privados, dispositivos o recursos compartidos. Si no aplica, indicarlo.
 
 - Qué personas pueden realizar cada acción.
 - Qué información se expone y a quién.
@@ -50,37 +53,42 @@ Completar esta sección cuando la funcionalidad afecte a recursos compartidos, a
 
 ## Casos límite
 
-Describir los casos pertinentes para la funcionalidad, como:
+Incluir los pertinentes:
 
-- Valores vacíos o datos incompletos.
+- Datos vacíos o incompletos.
 - Duplicados.
 - Límites máximos y mínimos.
-- Errores de conexión e interrupciones durante una operación.
-- Modificaciones concurrentes.
-- Eliminaciones concurrentes con modificaciones.
+- Interrupciones de red durante una operación.
+- Modificaciones o eliminaciones concurrentes.
 - Fechas, horarios y zonas horarias.
 - Cancelación de operaciones.
 
-No asumir que todos los casos son aplicables. Identificar las dudas relevantes que deban resolverse.
-
 ## Fuera de alcance
 
-Enumerar explícitamente las funcionalidades, comportamientos o escenarios excluidos de esta iteración.
+Funcionalidades, comportamientos o escenarios excluidos de esta spec.
+
+## Criterios de aceptación
+
+Condiciones verificables que deben cumplirse. Cada criterio debe poder asociarse a una prueba en el plan técnico.
 
 ## Criterios de finalización
 
-Definir condiciones verificables para considerar terminada la funcionalidad, incluyendo el cumplimiento de los requisitos aplicables, las pruebas necesarias y la documentación pertinente.
+Condiciones para considerar la funcionalidad terminada: requisitos cumplidos, pruebas ejecutadas y documentación actualizada.
+
+## Trazabilidad
+
+Se completa durante la verificación (no al redactar la spec).
+
+| Requisito | Decisión o ADR | Prueba | Resultado |
+|---|---|---|---|
+| RF-1 | | | |
 
 ## Dependencias y referencias
 
-Identificar las especificaciones, decisiones o reglas del proyecto de las que depende esta funcionalidad.
-
-No introducir detalles de implementación en esta sección.
+Specs, ADRs o reglas de las que depende. Sin detalles de implementación.
 
 ## Dudas abiertas
 
 - [NECESITA ACLARACIÓN: pregunta concreta]
 
 Si no quedan dudas relevantes, indicarlo expresamente.
-
-Las líneas de ejemplo son orientativas y deben reemplazarse por contenido específico. No inventar valores para completar la plantilla.
